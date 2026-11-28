@@ -8,6 +8,10 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/spf13/afero"
+	"github.com/spf13/cobra"
+	_ "golang.org/x/crypto/x509roots/fallback" // Embeds x509root certificates into the binary
+
 	"github.com/TheDarthMole/upswake/internal/api"
 	"github.com/TheDarthMole/upswake/internal/api/handlers"
 	config "github.com/TheDarthMole/upswake/internal/domain/entity"
@@ -16,9 +20,6 @@ import (
 	cachedups "github.com/TheDarthMole/upswake/internal/infrastructure/ups/cached"
 	directups "github.com/TheDarthMole/upswake/internal/infrastructure/ups/direct"
 	"github.com/TheDarthMole/upswake/internal/worker"
-	"github.com/spf13/afero"
-	"github.com/spf13/cobra"
-	_ "golang.org/x/crypto/x509roots/fallback" // Embeds x509root certificates into the binary
 )
 
 const (

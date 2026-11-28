@@ -12,7 +12,7 @@ package mocks
 import (
 	reflect "reflect"
 
-	entity "github.com/TheDarthMole/UPSWake/internal/domain/entity"
+	entity "github.com/TheDarthMole/upswake/internal/domain/entity"
 	gomock "go.uber.org/mock/gomock"
 )
 

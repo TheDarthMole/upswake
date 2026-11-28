@@ -5,12 +5,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository"
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository/mocks"
-	"github.com/TheDarthMole/UPSWake/internal/infrastructure/rules"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/repository"
+	"github.com/TheDarthMole/upswake/internal/domain/repository/mocks"
+	"github.com/TheDarthMole/upswake/internal/infrastructure/rules"
 )
 
 const (

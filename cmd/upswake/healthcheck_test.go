@@ -8,10 +8,11 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/TheDarthMole/upswake/internal/api/handlers"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/TheDarthMole/upswake/internal/api/handlers"
 )
 
 func TestNewHealthCheckCommand(t *testing.T) {

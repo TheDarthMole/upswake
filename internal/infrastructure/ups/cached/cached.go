@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository"
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/repository"
 )
 
 // CachedRepository wraps another UPSRepository and caches results

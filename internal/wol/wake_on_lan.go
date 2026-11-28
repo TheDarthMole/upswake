@@ -6,8 +6,9 @@ import (
 	"io"
 	"net"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
 	"github.com/sabhiram/go-wol/wol"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 const MagicPacketSize = 102

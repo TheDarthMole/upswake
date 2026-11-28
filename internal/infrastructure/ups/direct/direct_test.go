@@ -3,11 +3,12 @@ package directups
 import (
 	"testing"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository"
 	levenshtein "github.com/agnivade/levenshtein"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/repository"
 )
 
 var (

@@ -6,13 +6,14 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository"
-	"github.com/TheDarthMole/UPSWake/internal/evaluator"
-	"github.com/TheDarthMole/UPSWake/internal/infrastructure/config/viper"
-	"github.com/TheDarthMole/UPSWake/internal/logging"
-	"github.com/TheDarthMole/UPSWake/internal/wol"
 	"github.com/labstack/echo/v5"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/repository"
+	"github.com/TheDarthMole/upswake/internal/evaluator"
+	"github.com/TheDarthMole/upswake/internal/infrastructure/config/viper"
+	"github.com/TheDarthMole/upswake/internal/logging"
+	"github.com/TheDarthMole/upswake/internal/wol"
 )
 
 type UPSWakeHandler struct {

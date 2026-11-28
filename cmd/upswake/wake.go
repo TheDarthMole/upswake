@@ -7,9 +7,10 @@ import (
 	"net"
 	"time"
 
+	"github.com/spf13/cobra"
+
 	"github.com/TheDarthMole/upswake/internal/domain/entity"
 	"github.com/TheDarthMole/upswake/internal/wol"
-	"github.com/spf13/cobra"
 )
 
 var ErrNoBroadcasts = errors.New("no broadcast addresses provided; supply with --broadcasts or configure defaults")

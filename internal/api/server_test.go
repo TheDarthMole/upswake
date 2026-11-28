@@ -20,12 +20,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
 	"github.com/go-playground/validator/v10"
 	"github.com/labstack/echo/v5"
 	"github.com/spf13/afero"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 func newTestLoggerWithBuffer() (*slog.Logger, *bytes.Buffer) {

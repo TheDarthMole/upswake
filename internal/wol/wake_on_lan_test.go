@@ -5,9 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 const validMagicPacketMAC = "01:02:03:04:05:06"

@@ -6,8 +6,9 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
 	nut "github.com/robbiet480/go.nut"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 // DirectRepository connects to the NUT server on every call.

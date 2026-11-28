@@ -4,9 +4,10 @@ import (
 	"fmt"
 	"log/slog"
 
+	"github.com/spf13/cobra"
+
 	"github.com/TheDarthMole/upswake/internal/domain/entity"
 	directups "github.com/TheDarthMole/upswake/internal/infrastructure/ups/direct"
-	"github.com/spf13/cobra"
 )
 
 type jsonCMD struct {
