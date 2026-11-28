@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/TheDarthMole/UPSWake/internal/api/handlers"
+	"github.com/TheDarthMole/upswake/internal/api/handlers"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

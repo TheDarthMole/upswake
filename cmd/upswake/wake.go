@@ -7,8 +7,8 @@ import (
 	"net"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/wol"
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/wol"
 	"github.com/spf13/cobra"
 )
 
