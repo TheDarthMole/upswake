@@ -24,5 +24,5 @@ services:
     command: ["serve"]
     # Mount the configuration file and the rules folder as read-only volumes
     volumes:
-      - "./config.yaml:/config.yaml:ro" # upswake will create a config if one doesn't exist, you may want to remove the ':ro' in that case
+      - "./config.yaml:/config.yaml:ro"
       - "./rules/:/rules/:ro"
