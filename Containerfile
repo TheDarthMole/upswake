@@ -26,3 +26,4 @@ COPY --from=build /opt/upswake/upswake /bin/
 USER 1000:1000
 HEALTHCHECK --timeout=10s CMD ["/bin/upswake", "serve", "healthcheck"]
 ENTRYPOINT ["/bin/upswake"]
+CMD ["serve"]

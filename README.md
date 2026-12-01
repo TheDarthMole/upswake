@@ -81,7 +81,6 @@ when the UPS switches to battery power, as UPSWake provides the capability to wa
 ## 🏎️ Getting Started
 
 Create a `config.yaml` file in the same directory as the application.
-If a config is not provided, the application will attempt to create a default config.
 
 ```yaml
 logging:
@@ -151,7 +150,7 @@ services:
     command: ["serve"]
     # Mount the configuration file and the rules folder as read-only volumes
     volumes:
-      - "./config.yaml:/config.yaml:ro" # upswake will create a config if one doesn't exist, you may want to remove the ':ro' in that case
+      - "./config.yaml:/config.yaml:ro"
       - "./rules/:/rules/:ro"
 ```
 
