@@ -1,4 +1,4 @@
-module github.com/TheDarthMole/UPSWake
+module github.com/TheDarthMole/upswake
 
 go 1.26.0
 

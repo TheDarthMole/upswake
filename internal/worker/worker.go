@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 var ErrFailedCreatingRequest = errors.New("failed to create request")

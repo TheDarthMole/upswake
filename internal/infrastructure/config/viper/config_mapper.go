@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 var ErrFailedParsingInterval = errors.New("failed to parse interval, must be a valid duration string")

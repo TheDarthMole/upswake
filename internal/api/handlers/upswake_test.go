@@ -9,12 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/api"
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository/mocks"
 	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
+
+	"github.com/TheDarthMole/upswake/internal/api"
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/repository/mocks"
 )
 
 func TestUPSWakeHandler_RunWakeEvaluation(t *testing.T) {

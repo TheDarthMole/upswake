@@ -4,13 +4,14 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository"
-	"github.com/TheDarthMole/UPSWake/internal/network"
 	"github.com/labstack/echo/v5"
 	"github.com/spf13/afero"
 	echoSwagger "github.com/swaggo/echo-swagger/v2"
 	"golang.org/x/sync/errgroup"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/domain/repository"
+	"github.com/TheDarthMole/upswake/internal/network"
 )
 
 type RootHandler struct {

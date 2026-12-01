@@ -4,9 +4,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
 	"github.com/spf13/afero"
 	"github.com/spf13/viper"
+
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 const (

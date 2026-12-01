@@ -6,9 +6,10 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/TheDarthMole/UPSWake/internal/network"
 	"github.com/spf13/afero"
 	"github.com/spf13/cobra"
+
+	"github.com/TheDarthMole/upswake/internal/network"
 )
 
 const (

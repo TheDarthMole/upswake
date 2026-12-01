@@ -1,6 +1,6 @@
 package repository
 
-import "github.com/TheDarthMole/UPSWake/internal/domain/entity"
+import "github.com/TheDarthMole/upswake/internal/domain/entity"
 
 //go:generate mockgen -package mocks -source config.go -destination mocks/config_mock.go ConfigRepository
 

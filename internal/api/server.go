@@ -5,12 +5,13 @@ import (
 	"log/slog"
 	"time"
 
-	_ "github.com/TheDarthMole/UPSWake/internal/api/docs" // swaggo docs
-	"github.com/TheDarthMole/UPSWake/internal/logging"
 	"github.com/go-playground/validator/v10"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 	"github.com/spf13/afero"
+
+	_ "github.com/TheDarthMole/upswake/internal/api/docs" // swaggo docs
+	"github.com/TheDarthMole/upswake/internal/logging"
 )
 
 type Server struct {

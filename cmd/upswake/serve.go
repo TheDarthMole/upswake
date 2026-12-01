@@ -8,17 +8,18 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/api"
-	"github.com/TheDarthMole/UPSWake/internal/api/handlers"
-	config "github.com/TheDarthMole/UPSWake/internal/domain/entity"
-	"github.com/TheDarthMole/UPSWake/internal/infrastructure/config/viper"
-	"github.com/TheDarthMole/UPSWake/internal/infrastructure/rules"
-	cachedups "github.com/TheDarthMole/UPSWake/internal/infrastructure/ups/cached"
-	directups "github.com/TheDarthMole/UPSWake/internal/infrastructure/ups/direct"
-	"github.com/TheDarthMole/UPSWake/internal/worker"
 	"github.com/spf13/afero"
 	"github.com/spf13/cobra"
 	_ "golang.org/x/crypto/x509roots/fallback" // Embeds x509root certificates into the binary
+
+	"github.com/TheDarthMole/upswake/internal/api"
+	"github.com/TheDarthMole/upswake/internal/api/handlers"
+	config "github.com/TheDarthMole/upswake/internal/domain/entity"
+	"github.com/TheDarthMole/upswake/internal/infrastructure/config/viper"
+	"github.com/TheDarthMole/upswake/internal/infrastructure/rules"
+	cachedups "github.com/TheDarthMole/upswake/internal/infrastructure/ups/cached"
+	directups "github.com/TheDarthMole/upswake/internal/infrastructure/ups/direct"
+	"github.com/TheDarthMole/upswake/internal/worker"
 )
 
 const (

@@ -3,8 +3,8 @@
 <p align="center">
 <a href="https://github.com/TheDarthMole/upswake/actions/workflows/build.yml"><img src="https://github.com/TheDarthMole/upswake/actions/workflows/build.yml/badge.svg" alt="Build"></a>
 <a href="https://github.com/TheDarthMole/upswake/actions/workflows/test.yml"><img src="https://github.com/TheDarthMole/upswake/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
-<a href="https://goreportcard.com/report/github.com/TheDarthMole/UPSWake"><img src="https://goreportcard.com/badge/github.com/TheDarthMole/UPSWake" alt="Go Report Card"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/TheDarthMole/UPSWake?color=blue" alt="License"></a>
+<a href="https://goreportcard.com/report/github.com/TheDarthMole/upswake"><img src="https://goreportcard.com/badge/github.com/TheDarthMole/upswake" alt="Go Report Card"></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/TheDarthMole/upswake?color=blue" alt="License"></a>
 <a href="https://hub.docker.com/r/thedarthmole/upswake"><img src="https://img.shields.io/docker/image-size/thedarthmole/upswake/latest" alt="Docker Image Size"></a>
 <a href="https://hub.docker.com/r/thedarthmole/upswake"><img src="https://img.shields.io/docker/pulls/thedarthmole/upswake" alt="Docker Pulls"></a>
 <a href="https://www.bestpractices.dev/projects/11143"><img src="https://www.bestpractices.dev/projects/11143/badge" alt="OpenSSF Best Practices"></a>
@@ -183,7 +183,7 @@ docker run \
 You need the [Go tool](https://golang.org/doc/install) to run UPSWake from its source.
 
 ```bash
-go install github.com/TheDarthMole/UPSWake/cmd/upswake@latest
+go install github.com/TheDarthMole/upswake/cmd/upswake@latest
 ```
 
 </details>

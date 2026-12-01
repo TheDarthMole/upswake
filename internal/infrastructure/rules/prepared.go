@@ -8,10 +8,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/TheDarthMole/UPSWake/internal/domain/repository"
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/rego"
 	"github.com/spf13/afero"
+
+	"github.com/TheDarthMole/upswake/internal/domain/repository"
 )
 
 var (

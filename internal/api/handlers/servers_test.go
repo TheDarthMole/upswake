@@ -10,10 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TheDarthMole/UPSWake/internal/api"
-	"github.com/TheDarthMole/UPSWake/internal/domain/entity"
 	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/assert"
+
+	"github.com/TheDarthMole/upswake/internal/api"
+	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
 const validMacBroadcast = `{"mac": "00:11:22:33:44:55", "broadcast": "127.0.0.255"}`
