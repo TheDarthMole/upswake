@@ -140,44 +140,44 @@ url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546
 provenance = "github-attestations"
 
 [[tools.hk]]
-version = "2.14.0"
+version = "2.15.0"
 backend = "packslip:github.com/jdx/hk"
-specifiers = ["2.14.0"]
+specifiers = ["2.15.0"]
 unsupported_platforms = ["macos-x64"]
 
 [tools.hk."platforms.linux-arm64"]
-checksum = "sha256:a5503bc4a6cef77697aed92c966f7b444b3fdea4b62b63d9fb0b2b1af7f08c83"
-url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:5f438dbaee53997ae8caa388efb01f1e45ff41325672d4b9f5a061dfb8d4ed7b"
+url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-arm64-musl"]
-checksum = "sha256:d9e0cca380e87a175fa2b18738af3e03cbd4109f9105e1ede60ebb3238d09a16"
-url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:c49f8155a33ebb8829b3a7ccedf518bbe8ceb420074640e478bf0441dbb92839"
+url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64"]
-checksum = "sha256:230e89eaa3bf78aea23ac1584c8de9dd49141487f6067083003d8bdb38fa6c34"
-url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:9fb1a9b2466442cce5b3c57db3550a4a248c0566f2ba7ca4a31aa39fb23e1f08"
+url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64-musl"]
-checksum = "sha256:49b9238317fa6f047f66b93cc1a150efaeb9790063ae44aa5de9cc3d59d709c1"
-url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:f841b63ba59ae6e89eb425052c0cae6d6c7226f0e1ae209993b0d74701063ad3"
+url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.macos-arm64"]
-checksum = "sha256:82a6ceb4a69bcf9667502f5bdf487a7d1a3aa5078197e981cf0538086d90b778"
-url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:129615f1d6eaa9d181e0cd34f792b4993aa381523f7187096cc51d757d883e5e"
+url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.windows-x64"]
-checksum = "sha256:750e1ccaca97b4c33f9b709e4beea9da5de98c7bb3f175cbbe59c05b5a6e365b"
-url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:e0b0d9a7b95077800dcad75c46bcf29358c0ea908c9ebe151abac7b9a0cf97e9"
+url = "https://github.com/jdx/hk/releases/download/v2.15.0/hk-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
@@ -262,50 +262,50 @@ url = "https://github.com/open-policy-agent/regal/releases/download/v0.43.0/rega
 url_api = "https://api.github.com/repos/open-policy-agent/regal/releases/assets/598403697"
 
 [[tools.rumdl]]
-version = "v0.3.6"
+version = "v0.3.10"
 backend = "aqua:rvben/rumdl"
-specifiers = ["v0.3.6"]
+specifiers = ["v0.3.10"]
 
 [tools.rumdl."platforms.linux-arm64"]
-checksum = "sha256:e03b97d17ffb28c13dc077416dd39d57c10dddfe6cedb8169764987af0fbcfcd"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/788018558"
+checksum = "sha256:6a2024ebd2841034e311e6447196a1a669ba089f1949fd3ae444305edd4b66c7"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471375"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-arm64-musl"]
-checksum = "sha256:6c18087963f88f9d7d923d8e77d68b29fc9d12f384bf49790c0213b574b8e84a"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/788018557"
+checksum = "sha256:94c1cd32b52a44a52346a21661bb869dd2386f226b37c50c4ec7f19dfe1d182c"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471386"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64"]
-checksum = "sha256:dceca66687b4ae5bc129f34378268f329f830b9d736cd34b8c515790dc6347ee"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/788018556"
+checksum = "sha256:21d03418add1dee37337fab0efd956db6797454c28626978d104219b946616fd"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471374"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64-musl"]
-checksum = "sha256:a50fe06c5a878b81d617cbf1cb98c3c245ebf7fef1fb1463345d85922e7e1c32"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/788018561"
+checksum = "sha256:ecd0a42518ccf38943d5f80db6e866954b5bd64780d4651eda1a9c731ae6fdc8"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471384"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-arm64"]
-checksum = "sha256:9689d82616a08593fc6203a3d73c8cc9d4663f5745e55b0d7410de824c451ebd"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/788018560"
+checksum = "sha256:cc4980510625d9e676aa54608f0fdb3f50a157b7791cf4cef64994b11646bbe5"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471385"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-x64"]
-checksum = "sha256:6f6f68999f8e2b77175728b22738888c9297db35430a21ed89d4a2d8ac2cc1a0"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/788018559"
+checksum = "sha256:c454cfb398a05afd7485b6651040fbc92c1583b2a8c8f4f42b073aef7c4bc8f1"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471377"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.windows-x64"]
-checksum = "sha256:9efb4f038fcf4b85d3ed6a23783ad3b223ac12296d1c9305607ddb692dbed545"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.6/rumdl-v0.3.6-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/788018553"
+checksum = "sha256:5b88f9c1b8e66d50886724862088b949fe02fe99369bdbed90baf0489b5734e0"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471393"
 provenance = "github-attestations"
 
 [[tools.yamlfmt]]
