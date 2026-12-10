@@ -2,7 +2,7 @@
 "go:github.com/swaggo/swag/cmd/swag" = "v1.16.6"  # Builds with go 1.27 which has generic methods to fix swagger linting issues
 "go:go.uber.org/mock/mockgen" = "0.6.0"
 "go:golang.org/x/vuln/cmd/govulncheck" = "1.10.0"
-go = "1.27.4"
+go = "1.27.5"
 golangci-lint = "2.15.0"
 hadolint = "2.15.1"
 hk = "2.15.0"
