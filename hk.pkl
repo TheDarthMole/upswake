@@ -19,6 +19,7 @@ local linters = new Mapping<String, Step> {
         glob = List("**/Dockerfile*","**/Containerfile*")
     }
 
+    ["go-vuln-check"] = Builtins.go_vuln_check
     ["go-mod-tidy"] = Builtins.gomod_tidy
     ["golangci-lint"] = Builtins.golangci_lint
     ["golangci-lint-config-verify"] {
