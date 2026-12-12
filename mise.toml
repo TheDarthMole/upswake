@@ -8,7 +8,7 @@ hadolint = "2.15.1"
 hk = "2.15.0"
 just = "1.59.0"
 regal = "0.43.0"
-rumdl = "v0.3.10"
+rumdl = "v0.3.11"
 yamlfmt = "0.21.0"
 zizmor = "1.33.1"
 
