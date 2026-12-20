@@ -10,10 +10,6 @@ import (
 	"github.com/TheDarthMole/upswake/internal/domain/entity"
 )
 
-const (
-	DefaultConfigFile = "config.yaml"
-)
-
 var (
 	ErrReadingConfigFile   = errors.New("error reading config file")
 	ErrUnmarshallingConfig = errors.New("error unmarshalling config")
@@ -24,15 +20,9 @@ type ConfigLoader struct {
 }
 
 func NewConfigLoader(fs afero.Fs, cfgPath string) *ConfigLoader {
-	configFilePath := DefaultConfigFile
-	if cfgPath != "" {
-		configFilePath = cfgPath
-	}
-
 	viperConfig := viper.New()
 	viperConfig.SetFs(fs)
-	viperConfig.SetConfigFile(configFilePath)
-	viperConfig.AddConfigPath(".")
+	viperConfig.SetConfigFile(cfgPath)
 	viperConfig.SetEnvPrefix("UPSWAKE")
 	viperConfig.AutomaticEnv() // read in environment variables that match
 	return &ConfigLoader{
