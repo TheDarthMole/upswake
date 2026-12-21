@@ -142,9 +142,9 @@ func Test_Execute(t *testing.T) {
 				"127.0.0.255",
 			},
 			notWantOutput: append(errorLevels, []string{
-				"192.",
-				"10.",
-				"172.",
+				`"192.`,
+				`"10.`,
+				`"172.`,
 			}...),
 		},
 		{
@@ -179,9 +179,9 @@ func Test_Execute(t *testing.T) {
 				"127.0.0.255",
 			},
 			notWantOutput: append(errorLevels, []string{
-				"192.",
-				"10.",
-				"172.",
+				`"192.`,
+				`"10.`,
+				`"172.`,
 			}...),
 		},
 		{
@@ -201,9 +201,9 @@ func Test_Execute(t *testing.T) {
 				"127.0.0.1",
 			},
 			notWantOutput: append(errorLevels, []string{
-				"192.",
-				"10.",
-				"172.",
+				`"192.`,
+				`"10.`,
+				`"172.`,
 			}...),
 		},
 		{
