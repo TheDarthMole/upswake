@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	shortAppDesc = "UPSWake sends Wake on LAN packets based on a UPS's status"
-	longAppDesc  = `UPSWake sends Wake on LAN packets to target servers
+	rootShortDesc = "UPSWake sends Wake on LAN packets based on a UPS's status"
+	rootLongDesc  = `UPSWake sends Wake on LAN packets to target servers
 
 It uses the status of a UPS to determine which servers to wake
 using a set of Rego rules defined and the servers in the config file`
@@ -29,8 +29,8 @@ func NewRootCommand() *cobra.Command {
 	// represents the base command when called without any subcommands
 	return &cobra.Command{
 		Use:     "upswake",
-		Short:   shortAppDesc,
-		Long:    longAppDesc,
+		Short:   rootShortDesc,
+		Long:    rootLongDesc,
 		Version: Version,
 	}
 }
@@ -54,6 +54,8 @@ func Execute(ctx context.Context, fs, regoFs afero.Fs, logDestination io.Writer,
 	}
 	rootCmd := NewRootCommand()
 	rootCmd.SetArgs(args[1:])
+	rootCmd.SetOut(logDestination)
+	rootCmd.SetErr(logDestination)
 
 	wakeCmd := NewWakeCmd(logger, bc)
 	rootCmd.AddCommand(wakeCmd)

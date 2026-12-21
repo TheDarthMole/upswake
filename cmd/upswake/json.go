@@ -10,6 +10,16 @@ import (
 	directups "github.com/TheDarthMole/upswake/internal/infrastructure/ups/direct"
 )
 
+const (
+	jsonShortDesc = "Retrieve JSON from a NUT server"
+	jsonLongDesc  = `Retrieve JSON from a NUT server and print it to stdout
+
+This is useful for testing the connection to a NUT server
+and for creating rego rules for waking a target`
+	jsonExampleDesc = `  upswake json --host 192.168.1.66 --port 3493
+  upswake json -H ups.example.com -P 3493 -u myuser -p mypass`
+)
+
 type jsonCMD struct {
 	logger *slog.Logger
 }
@@ -24,15 +34,11 @@ func NewJSONCommand(logger *slog.Logger) *cobra.Command {
 	}
 
 	cmd := &cobra.Command{
-		Use:   "json",
-		Short: "Retrieve JSON from a NUT server",
-		Long: `Retrieve JSON from a NUT server and print it to stdout
-
-This is useful for testing the connection to a NUT server
-and for creating rego rules for waking a target`,
-		Example: `  upswake json --host 192.168.1.66 --port 3493
-  upswake json -H ups.example.com -P 3493 -u myuser -p mypass`,
-		RunE: jc.JSONRunE,
+		Use:     "json",
+		Short:   jsonShortDesc,
+		Long:    jsonLongDesc,
+		Example: jsonExampleDesc,
+		RunE:    jc.JSONRunE,
 	}
 	setupJSONFlags(cmd)
 	return cmd

@@ -13,6 +13,13 @@ import (
 	"github.com/TheDarthMole/upswake/internal/wol"
 )
 
+const (
+	wakeShortDesc   = "Manually wake a computer"
+	wakeLongDesc    = "Manually wake a computer without using a UPS's status"
+	wakeExampleDesc = `  upswake wake -m 00:11:22:33:44:55
+  upswake wake -m 00:11:22:33:44:55 -b 192.168.1.255,192.168.2.255`
+)
+
 var ErrNoBroadcasts = errors.New("no broadcast addresses provided; supply with --broadcasts or configure defaults")
 
 type wakeCMD struct {
@@ -26,12 +33,11 @@ func NewWakeCmd(logger *slog.Logger, broadcasts []net.IP) *cobra.Command {
 
 	wc := &wakeCMD{logger: childLogger}
 	wakeCmd := &cobra.Command{
-		Use:   "wake",
-		Short: "Manually wake a computer",
-		Long:  `Manually wake a computer without using a UPS's status`,
-		Example: `  upswake wake -m 00:11:22:33:44:55
-  upswake wake -m 00:11:22:33:44:55 -b 192.168.1.255,192.168.2.255`,
-		RunE: wc.wakeCmdRunE,
+		Use:     "wake",
+		Short:   wakeShortDesc,
+		Long:    wakeLongDesc,
+		Example: wakeExampleDesc,
+		RunE:    wc.wakeCmdRunE,
 	}
 
 	wakeCmd.Flags().IPSliceP("broadcasts", "b", broadcasts, "Broadcast addresses to send the WoL packets to")

@@ -12,6 +12,11 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+var errorLevels = []string{
+	`"level":"ERROR"`,
+	`"level":"error"`,
+}
+
 func Test_NewRootCommand(t *testing.T) {
 	t.Run("root command", func(t *testing.T) {
 		testRootCmd := NewRootCommand()
@@ -42,9 +47,12 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				rootLongDesc,
+			},
+			notWantOutput: errorLevels,
 		},
 		// {
 		//	name: "root command version",
@@ -60,9 +68,12 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				jsonShortDesc,
+			},
+			notWantOutput: errorLevels,
 		},
 		{
 			name: "json command with long args",
@@ -93,9 +104,12 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				wakeShortDesc,
+			},
+			notWantOutput: errorLevels,
 		},
 		{
 			name: "wake command with mac short flag",
@@ -104,9 +118,13 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				"Sent WoL packet",
+				"00:00:00:00:00:00",
+				`"level":"INFO"`,
+			},
 		},
 		{
 			name: "wake command with mac and broadcast short flags",
@@ -115,9 +133,19 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				"Sent WoL packet",
+				"00:00:00:00:00:00",
+				`"level":"INFO"`,
+				"127.0.0.255",
+			},
+			notWantOutput: append(errorLevels, []string{
+				"192.",
+				"10.",
+				"172.",
+			}...),
 		},
 		{
 			name: "wake command with mac long flag",
@@ -126,9 +154,14 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				"Sent WoL packet",
+				"00:00:00:00:00:00",
+				`"level":"INFO"`,
+			},
+			notWantOutput: errorLevels,
 		},
 		{
 			name: "wake command with mac and broadcast long flags",
@@ -137,9 +170,19 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				"Sent WoL packet",
+				"00:00:00:00:00:00",
+				`"level":"INFO"`,
+				"127.0.0.255",
+			},
+			notWantOutput: append(errorLevels, []string{
+				"192.",
+				"10.",
+				"172.",
+			}...),
 		},
 		{
 			name: "wake command with mac and multiple broadcasts long flags",
@@ -148,9 +191,20 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				"Sent WoL packet",
+				"00:00:00:00:00:00",
+				`"level":"INFO"`,
+				"127.0.0.255",
+				"127.0.0.1",
+			},
+			notWantOutput: append(errorLevels, []string{
+				"192.",
+				"10.",
+				"172.",
+			}...),
 		},
 		{
 			name: "serve command help",
@@ -159,9 +213,12 @@ func Test_Execute(t *testing.T) {
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   0,
-			timeout:    5 * time.Second,
-			wantOutput: []string{},
+			exitCode: 0,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				serveShortDesc,
+			},
+			notWantOutput: errorLevels,
 		},
 		{
 			name: "serve command no arguments no config",
@@ -209,10 +266,7 @@ nut_servers:
 				"http(s) server started",
 				"Gracefully stopping worker",
 			},
-			notWantOutput: []string{
-				`"level":"ERROR"`,
-				`"level":"error"`,
-			},
+			notWantOutput: errorLevels,
 		},
 		{
 			name: "non-existent command help",
@@ -221,9 +275,11 @@ nut_servers:
 				filesystem: afero.NewMemMapFs,
 				regoFiles:  afero.NewMemMapFs,
 			},
-			exitCode:   1,
-			timeout:    5 * time.Second,
-			wantOutput: []string{`"error":"unknown command \"non-existent\" for \"upswake\""`},
+			exitCode: 1,
+			timeout:  5 * time.Second,
+			wantOutput: []string{
+				`"error":"unknown command \"non-existent\" for \"upswake\""`,
+			},
 		},
 	}
 

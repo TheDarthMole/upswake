@@ -12,6 +12,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
+const (
+	healthcheckShortDesc = "A health check for upswake server"
+	healthcheckLongDesc  = "Queries the /health endpoint of the upswake API"
+)
+
 var (
 	ErrHealthCheckFailed = errors.New("healthcheck failed")
 	ErrMakingRequest     = errors.New("error making request")
@@ -30,8 +35,8 @@ func NewHealthCheckCommand(logger *slog.Logger) *cobra.Command {
 
 	healthcheckCmd := &cobra.Command{
 		Use:   "healthcheck",
-		Short: "A health check for upswake server",
-		Long:  "Queries the /health endpoint of the upswake API",
+		Short: healthcheckShortDesc,
+		Long:  healthcheckLongDesc,
 		RunE:  hc.HealthCheckRunE,
 	}
 
