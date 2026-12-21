@@ -8,11 +8,11 @@ require (
 	github.com/agnivade/levenshtein v1.2.2
 	github.com/go-playground/validator/v10 v10.30.6
 	github.com/google/uuid v1.6.0
-	github.com/labstack/echo/v5 v5.4.7
-	github.com/open-policy-agent/opa v1.23.0
+	github.com/labstack/echo/v5 v5.5.0
+	github.com/open-policy-agent/opa v1.23.2
 	github.com/robbiet480/go.nut v0.0.0-20240622015809-60e196249c53
 	github.com/sabhiram/go-wol v0.0.0-20250815165103-eaddd4c17972
-	github.com/spf13/afero v1.15.0
+	github.com/spf13/afero v1.16.1
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
