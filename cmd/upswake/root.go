@@ -37,8 +37,8 @@ func NewRootCommand() *cobra.Command {
 
 // Execute adds all child commands to the root command and sets flags appropriately.
 // This is called by main.main(). It only needs to happen once to the rootCmd.
-func Execute(ctx context.Context, fs, regoFs afero.Fs, logDestination io.Writer, args []string) int {
-	handler := slog.NewJSONHandler(logDestination, &slog.HandlerOptions{
+func Execute(ctx context.Context, fs, regoFs afero.Fs, stdOut, stdErr io.Writer, args []string) int {
+	handler := slog.NewJSONHandler(stdOut, &slog.HandlerOptions{
 		Level: LogLevel.Level(),
 	})
 	logger := slog.New(handler)
@@ -54,8 +54,8 @@ func Execute(ctx context.Context, fs, regoFs afero.Fs, logDestination io.Writer,
 	}
 	rootCmd := NewRootCommand()
 	rootCmd.SetArgs(args[1:])
-	rootCmd.SetOut(logDestination)
-	rootCmd.SetErr(logDestination)
+	rootCmd.SetOut(stdErr)
+	rootCmd.SetErr(stdErr)
 
 	wakeCmd := NewWakeCmd(logger, bc)
 	rootCmd.AddCommand(wakeCmd)
@@ -85,5 +85,5 @@ func Execute(ctx context.Context, fs, regoFs afero.Fs, logDestination io.Writer,
 func main() {
 	fs := afero.NewOsFs()
 	regoFs := afero.NewBasePathFs(fs, "rules")
-	os.Exit(Execute(context.Background(), fs, regoFs, os.Stdout, os.Args))
+	os.Exit(Execute(context.Background(), fs, regoFs, os.Stdout, os.Stderr, os.Args))
 }

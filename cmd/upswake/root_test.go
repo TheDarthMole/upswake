@@ -292,12 +292,13 @@ nut_servers:
 			var wg sync.WaitGroup
 			wg.Add(1)
 
-			logOutput := bytes.NewBuffer(nil)
+			stdOut := bytes.NewBuffer(nil)
+			stdErr := bytes.NewBuffer(nil)
 
 			go func() {
 				defer wg.Done()
 
-				c <- Execute(ctx, tt.args.filesystem(), tt.args.regoFiles(), logOutput, tt.args.args)
+				c <- Execute(ctx, tt.args.filesystem(), tt.args.regoFiles(), stdOut, stdErr, tt.args.args)
 			}()
 
 			select {
@@ -310,13 +311,15 @@ nut_servers:
 				assert.Equal(t, tt.exitCode, exitCode)
 			}
 
-			t.Log(logOutput.String())
+			combinedOutput := stdOut.String() + "\n" + stdErr.String()
+
+			t.Log(combinedOutput)
 
 			for _, output := range tt.wantOutput {
-				assert.Contains(t, logOutput.String(), output)
+				assert.Contains(t, combinedOutput, output)
 			}
 			for _, output := range tt.notWantOutput {
-				assert.NotContains(t, logOutput.String(), output)
+				assert.NotContains(t, combinedOutput, output)
 			}
 		})
 	}
