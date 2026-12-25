@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	shortAppDesc = "UPSWake sends Wake on LAN packets based on a UPS's status"
-	longAppDesc  = `UPSWake sends Wake on LAN packets to target servers
+	rootShortDesc = "UPSWake sends Wake on LAN packets based on a UPS's status"
+	rootLongDesc  = `UPSWake sends Wake on LAN packets to target servers
 
 It uses the status of a UPS to determine which servers to wake
 using a set of Rego rules defined and the servers in the config file`
@@ -29,16 +29,16 @@ func NewRootCommand() *cobra.Command {
 	// represents the base command when called without any subcommands
 	return &cobra.Command{
 		Use:     "upswake",
-		Short:   shortAppDesc,
-		Long:    longAppDesc,
+		Short:   rootShortDesc,
+		Long:    rootLongDesc,
 		Version: Version,
 	}
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
 // This is called by main.main(). It only needs to happen once to the rootCmd.
-func Execute(ctx context.Context, fs, regoFs afero.Fs, logDestination io.Writer, args []string) int {
-	handler := slog.NewJSONHandler(logDestination, &slog.HandlerOptions{
+func Execute(ctx context.Context, fs, regoFs afero.Fs, stdOut, stdErr io.Writer, args []string) int {
+	handler := slog.NewJSONHandler(stdOut, &slog.HandlerOptions{
 		Level: LogLevel.Level(),
 	})
 	logger := slog.New(handler)
@@ -54,6 +54,8 @@ func Execute(ctx context.Context, fs, regoFs afero.Fs, logDestination io.Writer,
 	}
 	rootCmd := NewRootCommand()
 	rootCmd.SetArgs(args[1:])
+	rootCmd.SetOut(stdOut)
+	rootCmd.SetErr(stdErr)
 
 	wakeCmd := NewWakeCmd(logger, bc)
 	rootCmd.AddCommand(wakeCmd)
@@ -83,5 +85,5 @@ func Execute(ctx context.Context, fs, regoFs afero.Fs, logDestination io.Writer,
 func main() {
 	fs := afero.NewOsFs()
 	regoFs := afero.NewBasePathFs(fs, "rules")
-	os.Exit(Execute(context.Background(), fs, regoFs, os.Stdout, os.Args))
+	os.Exit(Execute(context.Background(), fs, regoFs, os.Stdout, os.Stderr, os.Args))
 }
