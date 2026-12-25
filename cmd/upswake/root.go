@@ -54,7 +54,7 @@ func Execute(ctx context.Context, fs, regoFs afero.Fs, stdOut, stdErr io.Writer,
 	}
 	rootCmd := NewRootCommand()
 	rootCmd.SetArgs(args[1:])
-	rootCmd.SetOut(stdErr)
+	rootCmd.SetOut(stdOut)
 	rootCmd.SetErr(stdErr)
 
 	wakeCmd := NewWakeCmd(logger, bc)
